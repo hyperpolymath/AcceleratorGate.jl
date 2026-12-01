@@ -1,21 +1,27 @@
-# The toolchain for this repository (julia). Rendered at mint by
-# scripts/render-mise.sh from the languages the tree declares; the language→tool
-# table is build/just/provision-lib.sh's, so this file and `just doctor` cannot
-# disagree. Specs are `latest`. `lockfile = true` makes mise write mise.lock
-# (concrete versions and checksums) on `mise install`; commit it to pin them.
-# Canon: hyperpolymath/standards 3-practice/provisioning (TRUST-DEFAULTS §toolchain).
-# Estate policy: no python, node/npm/yarn, make or nix here. JavaScript runs
-# Bun > Deno > pnpm from one package.json (LANGUAGE-POLICY §1.4).
-#
-# Hand-edited project tools belong below the table's end, never by replacing it:
-# `scripts/check-mise-language.sh` fails when a tool matches no detected
-# language, and when a detected language's tool is missing.
+[tools]
+# Language runtimes
+zig = "latest"
+bun = "latest"
+
+# Formatting & Linting
+shfmt = "latest"
+stylua = "latest"
+
+# Build tools
+cmake = "latest"
+ninja = "latest"
 
 [settings]
 lockfile = true
 
-[tools]
-just = "latest"
-shellcheck = "latest"     # the shell scripts
-yq = "latest"             # scripts/kyaml-format.sh (KYAML configs)
-julia = "latest"
+# Testing
+
+[env]
+# Common environment variables
+
+# Task runner alias
+[alias]
+build = "cargo build --release"
+test = "cargo test"
+lint = "bun install --frozen-lockfile && bunx --no-install --bun prettier --check ."
+fmt = "bun install --frozen-lockfile && bunx --no-install --bun prettier --write ."
