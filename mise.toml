@@ -11,11 +11,8 @@ stylua = "latest"
 cmake = "latest"
 ninja = "latest"
 
-# Shell tools
-git = "latest"
-gnu-sed = "latest"
-gnu-tar = "latest"
-gnu-grep = "latest"
+[settings]
+lockfile = true
 
 # Testing
 
