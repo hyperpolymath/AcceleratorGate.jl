@@ -19,4 +19,3 @@ just = "latest"
 shellcheck = "latest"     # the shell scripts
 yq = "latest"             # KYAML configs
 julia = "latest"
-trivy = "latest"          # just deps-audit
