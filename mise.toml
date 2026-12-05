@@ -1,33 +1,21 @@
-[tools]
-# Language runtimes
-zig = "latest"
-bun = "latest"
-
-# Formatting & Linting
-shfmt = "latest"
-stylua = "latest"
-
-# Build tools
-cmake = "latest"
-ninja = "latest"
+# The toolchain for this repository (julia). Rendered at mint by
+# the RSR template's scripts/render-mise.sh from the languages the tree declares; the language→tool
+# table is the RSR template's build/just/provision-lib.sh, so this file and the provisioning checks cannot
+# disagree. Specs are `latest`; `lockfile = true` makes mise write mise.lock (the
+# concrete version and checksum of each) on `mise install`; commit it to pin them.
+# Canon: metadatastician/standards 3-practice/provisioning (TRUST-DEFAULTS §toolchain).
+# Estate policy: no python, node/npm/yarn, make or nix here. JavaScript runs
+# Bun > Deno > pnpm from one package.json (LANGUAGE-POLICY §1.4).
+#
+# Hand-edited project tools belong below the table's end, never by replacing it.
+# Nothing in this repository checks the table: re-render it from the RSR template
+# rather than editing it.
 
 [settings]
 lockfile = true
 
-# Testing
-
-[env]
-# Common environment variables
-
-# Task runner alias
-[tasks.build]
-run = "cargo build --release"
-
-[tasks.test]
-run = "cargo test"
-
-[tasks.lint]
-run = "bun install --frozen-lockfile && bunx --no-install --bun prettier --check ."
-
-[tasks.fmt]
-run = "bun install --frozen-lockfile && bunx --no-install --bun prettier --write ."
+[tools]
+just = "latest"
+shellcheck = "latest"     # the shell scripts
+yq = "latest"             # KYAML configs
+julia = "latest"
