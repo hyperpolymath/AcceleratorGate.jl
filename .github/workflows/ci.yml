@@ -46,7 +46,7 @@ jobs:
           SHA256: ${{ matrix.sha256 }}
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/julia.tar.gz" "https://julialang-s3.julialang.org/bin/$ARCHIVE"
+          curl --proto '=https' -fsS --retry 3 -o "$RUNNER_TEMP/julia.tar.gz" "https://julialang-s3.julialang.org/bin/$ARCHIVE"
           echo "$SHA256  $RUNNER_TEMP/julia.tar.gz" | shasum -a 256 -c -
           mkdir "$RUNNER_TEMP/julia"
           tar -xzf "$RUNNER_TEMP/julia.tar.gz" -C "$RUNNER_TEMP/julia" --strip-components=1
