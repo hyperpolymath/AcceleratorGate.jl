@@ -1,5 +1,13 @@
 = Changelog
 
+== Unreleased
+
+* Removed the committed `Manifest.toml`. This is a library: consumers
+  resolve their own environment, and `.gitignore` already lists
+  `/Manifest.toml`. The committed copy was also stale (it recorded
+  AcceleratorGate 0.1.0 against `Project.toml` 0.1.1, and omitted `Libdl`
+  from the package's own deps). No code, API or version change.
+
 == 0.1.1
 
 * Added the operation layer: `OperationRequest`, `CapabilityEvidence`,
